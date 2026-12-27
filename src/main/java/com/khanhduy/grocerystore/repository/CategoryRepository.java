@@ -6,4 +6,5 @@ import com.khanhduy.grocerystore.entity.Category;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     
+    boolean existsByNameIgnoreCase(Long name);
 }
