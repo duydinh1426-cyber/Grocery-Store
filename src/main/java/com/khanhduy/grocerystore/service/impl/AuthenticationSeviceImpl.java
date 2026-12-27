@@ -36,6 +36,7 @@ public class AuthenticationSeviceImpl implements AuthenticationService {
                 .password(passwordEncoder.encode(registerDto.getPassword()))
                 .name(registerDto.getName())
                 .role(Role.OWNER)
+                .active(true)
                 .build();
 
         customUserDetailsService.create(user);
@@ -45,15 +46,13 @@ public class AuthenticationSeviceImpl implements AuthenticationService {
 
     @Override
     public AuthenticationDto login(LoginDto loginDto) {
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
+        var authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
                 loginDto.getUsername(),
                 loginDto.getPassword()));
 
-        var user = customUserDetailsService
-                .userDetailsService()
-                .loadUserByUsername(loginDto.getUsername());
+        User user = (User) authentication.getPrincipal();
 
-        return createAuthenticationResponse((User) user);
+        return createAuthenticationResponse(user);
     }
 
     private AuthenticationDto createAuthenticationResponse(User user) {

@@ -60,4 +60,9 @@ public class User extends BaseEntityAudit implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority(role.name()));
     }
+
+    @Override
+    public boolean isEnabled() {
+        return active;
+    }
 }
